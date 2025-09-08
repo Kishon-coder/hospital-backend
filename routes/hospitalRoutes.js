@@ -1,17 +1,9 @@
 import express from "express";
-import Hospital from "../models/Hospital.js";
+import { getHospitals, createHospital } from "../controllers/hospitalController.js";
 
 const router = express.Router();
 
-router.post("/", async (req, res) => {
-  const hospital = new Hospital(req.body);
-  await hospital.save();
-  res.json(hospital);
-});
-
-router.get("/", async (req, res) => {
-  const hospitals = await Hospital.find();
-  res.json(hospitals);
-});
+router.get("/", getHospitals);
+router.post("/", createHospital);
 
 export default router;

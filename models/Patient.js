@@ -1,10 +1,27 @@
-import mongoose from "mongoose";
+import { DataTypes } from "sequelize";
+import sequelize from "../config/db.js";
 
-const patientSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  age: Number,
-  disease: String,
-  doctor: { type: mongoose.Schema.Types.ObjectId, ref: "Doctor" }
+const Patient = sequelize.define("Patient", {
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  age: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+  },
+  disease: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  hospitalId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+  },
+  doctorId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+  },
 });
 
-export default mongoose.model("Patient", patientSchema);
+export default Patient;

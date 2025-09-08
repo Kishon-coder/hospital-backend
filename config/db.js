@@ -1,13 +1,21 @@
-import mongoose from "mongoose";
+import { Sequelize } from "sequelize";
+import dotenv from "dotenv";
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-  } catch (err) {
-    console.error(err);
-    process.exit(1);
+dotenv.config();
+
+const sequelize = new Sequelize(
+  process.env.DB_NAME || "hospitalDB",
+  process.env.DB_USER || "root",
+  process.env.DB_PASS || "",
+  {
+    host: process.env.DB_HOST || "127.0.0.1",
+    dialect: "mysql",
+    logging: console.log,  // 👈 SQL queries show pannum (debug ku)
   }
-};
+);
 
-export default connectDB;
+sequelize.authenticate()
+  .then(() => console.log("✅ MySQL Connected Successfully"))
+  .catch(err => console.error("❌ DB Connection Error:", err));
+
+export default sequelize;

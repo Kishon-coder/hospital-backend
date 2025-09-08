@@ -1,0 +1,144 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Hospital Management API",
+    "version": "1.0.0",
+    "description": "API Documentation for Hospital Management System"
+  },
+  "servers": [
+    { "url": "http://localhost:5000", "description": "Local server" }
+  ],
+  "tags": [
+    { "name": "Hospitals", "description": "Hospital management APIs" },
+    { "name": "Doctors", "description": "Doctor management APIs" },
+    { "name": "Patients", "description": "Patient management APIs" }
+  ],
+  "paths": {
+    "/api/hospitals": {
+      "get": {
+        "tags": ["Hospitals"],
+        "summary": "Get all hospitals",
+        "responses": { "200": { "description": "List of hospitals" } }
+      },
+      "post": {
+        "tags": ["Hospitals"],
+        "summary": "Create a hospital",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Apollo" },
+                  "address": { "type": "string", "example": "Chennai" },
+                  "contact": { "type": "string", "example": "9876543210" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Hospital created" } }
+      }
+    },
+    "/api/doctors": {
+      "get": {
+        "tags": ["Doctors"],
+        "summary": "Get all doctors",
+        "responses": { "200": { "description": "List of doctors" } }
+      },
+      "post": {
+        "tags": ["Doctors"],
+        "summary": "Create a doctor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Dr. Kumar" },
+                  "specialization": { "type": "string", "example": "Cardiologist" },
+                  "hospitalId": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Doctor created" } }
+      }
+    },
+    "/api/patients": {
+      "get": {
+        "tags": ["Patients"],
+        "summary": "Get all patients",
+        "responses": { "200": { "description": "List of patients" } }
+      },
+      "post": {
+        "tags": ["Patients"],
+        "summary": "Create a patient",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Rajesh" },
+                  "age": { "type": "integer", "example": 30 },
+                  "disease": { "type": "string", "example": "Fever" },
+                  "hospitalId": { "type": "integer", "example": 1 },
+                  "doctorId": { "type": "integer", "example": 2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Patient created" } }
+      }
+    },
+    "/api/patients/{id}": {
+      "put": {
+        "tags": ["Patients"],
+        "summary": "Update a patient",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Rajesh Updated" },
+                  "age": { "type": "integer", "example": 35 },
+                  "disease": { "type": "string", "example": "Cold" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Patient updated" } }
+      },
+      "delete": {
+        "tags": ["Patients"],
+        "summary": "Delete a patient",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "responses": { "200": { "description": "Patient deleted" } }
+      }
+    }
+  }
+}

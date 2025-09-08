@@ -1,30 +1,12 @@
 import express from "express";
-import Patient from "../models/Patient.js";
+import { getPatients, createPatient, updatePatient,deletePatient } from "../controllers/patientController.js";
 
 const router = express.Router();
 
-router.post("/", async (req, res) => {
-  const patient = new Patient(req.body);
-  await patient.save();
-  res.json(patient);
-});
 
-router.get("/", async (req, res) => {
-  const patients = await Patient.find().populate({
-    path: "doctor",
-    populate: { path: "hospital" }
-  });
-  res.json(patients);
-});
-
-router.put("/:id", async (req, res) => {
-  const updated = await Patient.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(updated);
-});
-
-router.delete("/:id", async (req, res) => {
-  await Patient.findByIdAndDelete(req.params.id);
-  res.json({ message: "Patient deleted" });
-});
+router.get("/", getPatients);
+router.post("/", createPatient);
+router.put("/:id", updatePatient);
+router.delete("/:id", deletePatient);
 
 export default router;
